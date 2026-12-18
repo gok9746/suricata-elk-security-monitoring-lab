@@ -74,6 +74,30 @@ See: `docs/architecture.md`
 **OWASP Juice Shop running**
 ![Juice Shop](screenshots/juiceshop.png)
 
+## Detection validation: attack simulations mapped to MITRE ATT&CK
+
+I validated the pipeline by running controlled attack simulations against a lab target (OWASP Juice Shop) and confirming that Suricata detected the activity and that the resulting alerts were visible and investigable in Kibana.
+
+| Simulation | What Suricata / Kibana showed | MITRE ATT&CK technique |
+|---|---|---|
+| Nmap port scanning | Burst of connection attempts across multiple ports from a single source; Suricata scan-related alerts correlated in Kibana by source address and time window | T1046 Network Service Discovery |
+| SQL injection attempts against Juice Shop | HTTP requests containing SQL injection patterns in parameters; Suricata web-attack alerts with the target URL and payload visible in the event detail | T1190 Exploit Public-Facing Application |
+| Cross-site scripting (XSS) attempts | HTTP requests carrying script payloads; Suricata alerts on suspicious user input, investigated against the Juice Shop application logs | T1190 Exploit Public-Facing Application |
+
+## How I triage an alert in this lab
+
+1. Start from the Suricata alert: signature, source and destination, timing, and severity.
+2. Correlate in Kibana with surrounding events from the same hosts and time window — is this one event or part of a sequence?
+3. Check for a benign explanation first: known services, expected traffic, or my own test activity.
+4. Classify the event (genuine detection / benign / needs more telemetry) and write down the evidence the decision rests on.
+5. Note what additional telemetry would have made the call faster — for example endpoint process data, which this network-focused lab does not collect.
+
+## What this lab taught me
+
+- Alert volume is not alert value: most alerts only become meaningful after correlation.
+- A short, evidence-based triage note is what makes a detection useful to the next analyst.
+- Network telemetry alone leaves gaps; endpoint (EDR-style) data is the next layer I plan to add.
+
 ## How to run (high level)
 
 ## Setup (high level)
