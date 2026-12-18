@@ -98,8 +98,6 @@ I validated the pipeline by running controlled attack simulations against a lab 
 - A short, evidence-based triage note is what makes a detection useful to the next analyst.
 - Network telemetry alone leaves gaps; endpoint (EDR-style) data is the next layer I plan to add.
 
-## How to run (high level)
-
 ## Setup (high level)
 
 Full configuration is in `config/` (Suricata, Filebeat and Logstash) and the ELK services are defined in `docker-compose.yml`.
