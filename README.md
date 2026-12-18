@@ -78,15 +78,29 @@ See: `docs/architecture.md`
 
 ## Setup (high level)
 
+Full configuration is in `config/` (Suricata, Filebeat and Logstash) and the ELK services are defined in `docker-compose.yml`.
+
 ### 1) Start ELK (Docker)
+
 ```bash
 docker compose up -d
 docker ps
-##start suricata
+```
 
+### 2) Start Suricata
+
+```bash
 sudo systemctl start suricata
 sudo systemctl status suricata --no-pager
+```
 
-##start filebeat
+### 3) Start Filebeat
+
+```bash
 sudo systemctl start filebeat
 sudo systemctl status filebeat --no-pager
+```
+
+### 4) Verify in Kibana
+
+Open Kibana and confirm Suricata events are arriving and visualised, as shown in the screenshots above. Run a controlled test (for example an Nmap scan against the lab target) and confirm the resulting alert is visible and investigable.
